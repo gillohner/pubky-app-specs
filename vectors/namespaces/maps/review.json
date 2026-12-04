@@ -1,0 +1,174 @@
+{
+  "description": "maps.review: a rating of the place.",
+  "post_id_time": "0034GTJ9NFM00 is 2026-01-15T10:00:00Z (1768471200000000 microseconds); time bounds are relative to it",
+  "default_path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+  "cases": [
+    {
+      "name": "rating with text",
+      "post": {
+        "content": "{\"rating\":4,\"text\":\"Good coffee, card and Lightning.\"}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "expect": {
+        "namespace": "maps",
+        "kind": "review"
+      }
+    },
+    {
+      "name": "lowest rating",
+      "post": {
+        "content": "{\"rating\":1}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "highest rating",
+      "post": {
+        "content": "{\"rating\":5}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "text of 1000 code points",
+      "post": {
+        "content": "{\"rating\":3,\"text\":\"☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕☕\"}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "with a photo",
+      "post": {
+        "content": "{\"rating\":5}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": [
+          {
+            "uri": "pubky://operrr8wsbpr3ue9d4qj41ge1kcc6r7fdiy6o3ugjrrhi4y77rdo/pub/social/v1/files/PZBQ010FF079VVZPQG1RNFN6DR.jpg",
+            "alt": "The counter"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "rating zero",
+      "post": {
+        "content": "{\"rating\":0}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review.rating must be 1 to 5"
+    },
+    {
+      "name": "rating six",
+      "post": {
+        "content": "{\"rating\":6}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review.rating must be 1 to 5"
+    },
+    {
+      "name": "rating not an integer",
+      "post": {
+        "content": "{\"rating\":4.5}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review content must be a JSON document"
+    },
+    {
+      "name": "rating missing",
+      "post": {
+        "content": "{\"text\":\"Nice\"}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review content must be a JSON document"
+    },
+    {
+      "name": "rating repeated",
+      "post": {
+        "content": "{\"rating\":4,\"rating\":5}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review content must be a JSON document"
+    },
+    {
+      "name": "text too long",
+      "post": {
+        "content": "{\"rating\":3,\"text\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review.text must be at most 1000 code points"
+    },
+    {
+      "name": "text blank",
+      "post": {
+        "content": "{\"rating\":3,\"text\":\" \"}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "review.text must not be blank"
+    },
+    {
+      "name": "no parent",
+      "post": {
+        "content": "{\"rating\":3}",
+        "kind": "review",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent is required for kind review"
+    },
+    {
+      "name": "a private photo in a public post",
+      "post": {
+        "content": "{\"rating\":5}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": [
+          {
+            "uri": "pubky://operrr8wsbpr3ue9d4qj41ge1kcc6r7fdiy6o3ugjrrhi4y77rdo/priv/social/v1/files/PZBQ010FF079VVZPQG1RNFN6DR.jpg"
+          }
+        ]
+      },
+      "error": "must not reference a private object"
+    }
+  ]
+}

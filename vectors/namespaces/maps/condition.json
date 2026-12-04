@@ -1,0 +1,187 @@
+{
+  "description": "maps.condition: the state of a public amenity until expires_at.",
+  "post_id_time": "0034GTJ9NFM00 is 2026-01-15T10:00:00Z (1768471200000000 microseconds); time bounds are relative to it",
+  "default_path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+  "cases": [
+    {
+      "name": "water dry for a week",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "expect": {
+        "namespace": "maps",
+        "kind": "condition"
+      }
+    },
+    {
+      "name": "every subject",
+      "post": {
+        "content": "{\"subject\":\"shelter\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "with a note",
+      "post": {
+        "content": "{\"subject\":\"toilet\",\"state\":\"dirty\",\"expires_at\":1769076000000000,\"note\":\"No paper\"}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "note of 280 code points",
+      "post": {
+        "content": "{\"subject\":\"bench\",\"state\":\"broken\",\"expires_at\":1769076000000000,\"note\":\"🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻🚻\"}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "expires one microsecond after the post id",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1768471200000001}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "expires 365 days after the post id",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1800007200000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "subject unknown",
+      "post": {
+        "content": "{\"subject\":\"fountain\",\"state\":\"dry\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.subject must be water, toilet, trail, bench, shelter or other: fountain"
+    },
+    {
+      "name": "state unknown",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"wet\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.state must be ok, closed, dirty, broken or dry: wet"
+    },
+    {
+      "name": "expires_at missing",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"ok\"}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition content must be a JSON document"
+    },
+    {
+      "name": "expires_at null",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":null}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition content must be a JSON document"
+    },
+    {
+      "name": "expires at the post id",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1768471200000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.expires_at must be later than the post id's time"
+    },
+    {
+      "name": "expired before the post",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1768384800000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.expires_at must be later than the post id's time"
+    },
+    {
+      "name": "expires past 365 days",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1800007200000001}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.expires_at must be at most 365 days after the post id's time"
+    },
+    {
+      "name": "note too long",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1769076000000000,\"note\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.note must be at most 280 code points"
+    },
+    {
+      "name": "note blank",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1769076000000000,\"note\":\" 　 \"}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "condition.note must not be blank"
+    },
+    {
+      "name": "no parent",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent is required for kind condition"
+    }
+  ]
+}

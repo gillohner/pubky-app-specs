@@ -1,0 +1,231 @@
+{
+  "description": "maps.found: a species found at the place in parent (a geo: URI or an OpenStreetMap element).",
+  "post_id_time": "0034GTJ9NFM00 is 2026-01-15T10:00:00Z (1768471200000000 microseconds); time bounds are relative to it",
+  "default_path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+  "cases": [
+    {
+      "name": "coarse geo parent",
+      "post": {
+        "content": "{\"taxon\":\"Cantharellus cibarius\",\"common\":\"Chanterelle\",\"count\":12}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "expect": {
+        "namespace": "maps",
+        "kind": "found"
+      }
+    },
+    {
+      "name": "an area element as parent",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "https://www.openstreetmap.org/relation/2192411",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "another place link",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "https://maps.example/forest/12",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "geo embed next to the parent",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "https://www.openstreetmap.org/way/4321",
+        "embed": "geo:46.5,7.9;u=1000",
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "count bounds",
+      "post": {
+        "content": "{\"taxon\":\"Morchella esculenta\",\"count\":10000}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "taxon of 100 code points",
+      "post": {
+        "content": "{\"taxon\":\"🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄🍄\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "an old cell member is only unknown",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\",\"cell\":\"479009\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "no parent",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent is required for kind found"
+    },
+    {
+      "name": "a malformed geo parent",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "geo:47.38",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870"
+    },
+    {
+      "name": "latitude out of range",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "geo:95,8",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870"
+    },
+    {
+      "name": "negative uncertainty",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "geo:47,8;u=-1",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870"
+    },
+    {
+      "name": "an Android geo query",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "geo:0,0?q=forest",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870"
+    },
+    {
+      "name": "a malformed geo embed",
+      "post": {
+        "content": "{\"taxon\":\"Boletus edulis\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": "geo:1",
+        "attachments": []
+      },
+      "error": "embed must be a geo URI as in RFC 5870"
+    },
+    {
+      "name": "taxon missing",
+      "post": {
+        "content": "{\"common\":\"Chanterelle\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found content must be a JSON document"
+    },
+    {
+      "name": "taxon blank",
+      "post": {
+        "content": "{\"taxon\":\"  \"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.taxon must not be blank"
+    },
+    {
+      "name": "taxon too long",
+      "post": {
+        "content": "{\"taxon\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.taxon must be at most 100 code points"
+    },
+    {
+      "name": "common blank",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"common\":\"\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.common must not be blank"
+    },
+    {
+      "name": "common too long",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"common\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.common must be at most 100 code points"
+    },
+    {
+      "name": "count zero",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"count\":0}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.count must be 1 to 10000"
+    },
+    {
+      "name": "count too high",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"count\":10001}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.count must be 1 to 10000"
+    }
+  ]
+}

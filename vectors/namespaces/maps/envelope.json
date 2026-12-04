@@ -1,0 +1,254 @@
+{
+  "description": "The namespace dispatch: paths, roots, epochs, kinds per namespace and the opaque envelope.",
+  "post_id_time": "0034GTJ9NFM00 is 2026-01-15T10:00:00Z (1768471200000000 microseconds); time bounds are relative to it",
+  "default_path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+  "cases": [
+    {
+      "name": "a pubky URI names the author",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "path": "pubky://operrr8wsbpr3ue9d4qj41ge1kcc6r7fdiy6o3ugjrrhi4y77rdo/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+      "expect": {
+        "namespace": "maps",
+        "kind": "paid",
+        "owner": "operrr8wsbpr3ue9d4qj41ge1kcc6r7fdiy6o3ugjrrhi4y77rdo"
+      }
+    },
+    {
+      "name": "a version with a label",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTS07Y600-cafe.json"
+    },
+    {
+      "name": "a social note through the same entry point",
+      "post": {
+        "content": "Hello",
+        "kind": "note",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "path": "/pub/social/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+      "expect": {
+        "namespace": "social",
+        "kind": "note"
+      }
+    },
+    {
+      "name": "another namespace is opaque, content unread",
+      "post": {
+        "content": "not json {",
+        "kind": "rsvp_yes",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "path": "/pub/acme.events/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+      "expect": {
+        "namespace": "acme.events",
+        "kind": "rsvp_yes"
+      }
+    },
+    {
+      "name": "another namespace may be private",
+      "post": {
+        "content": "x",
+        "kind": "draft",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "path": "/priv/acme/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+      "expect": {
+        "namespace": "acme",
+        "kind": "draft"
+      }
+    },
+    {
+      "name": "a maps post under the private root",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "maps posts live under the public root",
+      "path": "/priv/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "an unknown maps kind",
+      "post": {
+        "content": "{\"rating\":4}",
+        "kind": "rating",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "post kind is unknown"
+    },
+    {
+      "name": "a prefixed kind",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "maps.paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "post kind is unknown"
+    },
+    {
+      "name": "a social kind under maps",
+      "post": {
+        "content": "Hello",
+        "kind": "note",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "post kind is unknown"
+    },
+    {
+      "name": "a maps kind under social",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "post kind is unknown",
+      "path": "/pub/social/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "an opaque kind out of form",
+      "post": {
+        "content": "x",
+        "kind": "RSVP",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "kind must be 1 to 32 characters of a-z, 0-9 and _",
+      "path": "/pub/acme/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "an opaque kind too long",
+      "post": {
+        "content": "x",
+        "kind": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "kind must be 1 to 32 characters",
+      "path": "/pub/acme/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "an opaque post keeps the reference rules",
+      "post": {
+        "content": "x",
+        "kind": "a",
+        "parent": " https://x.example",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent",
+      "path": "/pub/acme/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "content over 2000 code points",
+      "post": {
+        "content": "{\"rating\":3,\"x\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+        "kind": "review",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "content must be at most 2000 code points for kind review"
+    },
+    {
+      "name": "a version older than the post",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "older than the post id",
+      "path": "/pub/maps/v1/posts/0034GTJ9NFM00/0032SSN7Q4EVG.json"
+    },
+    {
+      "name": "a versionless path",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "not the path of a post version",
+      "path": "/pub/maps/v1/posts/0034GTJ9NFM00"
+    },
+    {
+      "name": "no epoch",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "not the path of a post version",
+      "path": "/pub/maps/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "another epoch",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "unsupported epoch v2",
+      "path": "/pub/maps/v2/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "an unknown root",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "Unknown root",
+      "path": "/dav/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json"
+    },
+    {
+      "name": "an invalid JSON object",
+      "post": null,
+      "error": "Validation Error",
+      "bytes": "{\"content\":\"{}\",\"kind\":\"paid\""
+    }
+  ]
+}

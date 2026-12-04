@@ -1,0 +1,209 @@
+{
+  "description": "maps.paid: the author paid with Bitcoin at the place.",
+  "post_id_time": "0034GTJ9NFM00 is 2026-01-15T10:00:00Z (1768471200000000 microseconds); time bounds are relative to it",
+  "default_path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+  "cases": [
+    {
+      "name": "lightning, no time",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "expect": {
+        "namespace": "maps",
+        "kind": "paid"
+      }
+    },
+    {
+      "name": "onchain",
+      "post": {
+        "content": "{\"method\":\"onchain\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "both, at the genesis day",
+      "post": {
+        "content": "{\"method\":\"both\",\"at\":1230940800000000}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "at two hours after the post id",
+      "post": {
+        "content": "{\"method\":\"both\",\"at\":1768478400000000}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "at null reads as absent",
+      "post": {
+        "content": "{\"method\":\"lightning\",\"at\":null}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "geo parent with uncertainty",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": "geo:47.37,8.54;u=25",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "unknown member kept",
+      "post": {
+        "content": "{\"method\":\"lightning\",\"ext\":{\"tip\":1}}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "method missing",
+      "post": {
+        "content": "{\"at\":1768471200000000}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid content must be a JSON document of its kind"
+    },
+    {
+      "name": "method unknown",
+      "post": {
+        "content": "{\"method\":\"cash\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid.method must be lightning, onchain or both: cash"
+    },
+    {
+      "name": "method uppercase",
+      "post": {
+        "content": "{\"method\":\"Lightning\"}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid.method must be lightning, onchain or both"
+    },
+    {
+      "name": "at before the genesis day",
+      "post": {
+        "content": "{\"method\":\"both\",\"at\":1230940799999999}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid.at must not be before 2009-01-03"
+    },
+    {
+      "name": "at past two hours after the post id",
+      "post": {
+        "content": "{\"method\":\"both\",\"at\":1768478400000001}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid.at must be at most two hours after the post id's time"
+    },
+    {
+      "name": "at not an integer",
+      "post": {
+        "content": "{\"method\":\"both\",\"at\":1.5}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid content must be a JSON document"
+    },
+    {
+      "name": "at outside the JSON-safe range",
+      "post": {
+        "content": "{\"method\":\"both\",\"at\":9007199254740992}",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "outside the JSON-safe range"
+    },
+    {
+      "name": "no parent",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent is required for kind paid"
+    },
+    {
+      "name": "embed is not a parent",
+      "post": {
+        "content": "{\"method\":\"lightning\"}",
+        "kind": "paid",
+        "parent": null,
+        "embed": "https://www.openstreetmap.org/node/123456789",
+        "attachments": []
+      },
+      "error": "parent is required for kind paid"
+    },
+    {
+      "name": "content is not JSON",
+      "post": {
+        "content": "paid with lightning",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid content must be a JSON document"
+    },
+    {
+      "name": "content is an array",
+      "post": {
+        "content": "[\"lightning\"]",
+        "kind": "paid",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "paid content must be a JSON document"
+    }
+  ]
+}

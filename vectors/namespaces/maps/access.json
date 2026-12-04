@@ -1,0 +1,154 @@
+{
+  "description": "maps.access: step-free access and toilet facts.",
+  "post_id_time": "0034GTJ9NFM00 is 2026-01-15T10:00:00Z (1768471200000000 microseconds); time bounds are relative to it",
+  "default_path": "/pub/maps/v1/posts/0034GTJ9NFM00/0034GTJ9NFM00.json",
+  "cases": [
+    {
+      "name": "ramp and toilet",
+      "post": {
+        "content": "{\"entrance\":\"ramp\",\"toilet\":true}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true,
+      "expect": {
+        "namespace": "maps",
+        "kind": "access"
+      }
+    },
+    {
+      "name": "step free only",
+      "post": {
+        "content": "{\"entrance\":\"step_free\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "steps only",
+      "post": {
+        "content": "{\"entrance\":\"steps\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "no toilet only",
+      "post": {
+        "content": "{\"toilet\":false}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "note only",
+      "post": {
+        "content": "{\"note\":\"Use the side door\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "empty document",
+      "post": {
+        "content": "{}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access must have at least one of entrance, toilet and note"
+    },
+    {
+      "name": "only unknown members",
+      "post": {
+        "content": "{\"lift\":true}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access must have at least one of entrance, toilet and note"
+    },
+    {
+      "name": "all null",
+      "post": {
+        "content": "{\"entrance\":null,\"toilet\":null,\"note\":null}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access must have at least one of entrance, toilet and note"
+    },
+    {
+      "name": "entrance unknown",
+      "post": {
+        "content": "{\"entrance\":\"lift\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access.entrance must be step_free, steps or ramp: lift"
+    },
+    {
+      "name": "toilet not a boolean",
+      "post": {
+        "content": "{\"toilet\":\"yes\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access content must be a JSON document"
+    },
+    {
+      "name": "note too long",
+      "post": {
+        "content": "{\"note\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access.note must be at most 280 code points"
+    },
+    {
+      "name": "note blank",
+      "post": {
+        "content": "{\"note\":\"\\t\"}",
+        "kind": "access",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "access.note must not be blank"
+    },
+    {
+      "name": "no parent",
+      "post": {
+        "content": "{\"toilet\":true}",
+        "kind": "access",
+        "parent": null,
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent is required for kind access"
+    }
+  ]
+}
