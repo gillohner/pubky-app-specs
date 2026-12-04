@@ -3,7 +3,7 @@ name: Rust (native)
 on:
   workflow_dispatch:
   push:
-    branches: ["main", "v1"]
+    branches: ["main", "v1", "exp/maps-typed-posts"]
   pull_request:
   workflow_call:
 
@@ -35,6 +35,10 @@ jobs:
       # under vectors/js follow the pinned toolchain's Unicode tables, so js-native checks them
       - name: Run native tests with the migrator, the replay tooling and the surface oracle
         run: cargo nextest run --no-fail-fast --features __replay,__surface -E 'not test(recorded_answers_are_current)'
+
+      # Experimental: the namespaced posts and the maps kinds
+      - name: Run native tests with namespaced posts
+        run: cargo nextest run --no-fail-fast --features namespaced-posts
 
   msrv:
     name: MSRV (1.91)

@@ -3,7 +3,7 @@ name: Rust Checks
 on:
   workflow_dispatch:
   push:
-    branches: ["main", "v1"]
+    branches: ["main", "v1", "exp/maps-typed-posts"]
   pull_request:
   workflow_call:
 
