@@ -159,3 +159,9 @@ The conformance vectors for every kind are in
 - 2026-12-04 **Bounds relative to the post id apply when the id is known.** `validate` without
   an id (a draft before its id is minted) skips them; the builders and every read by path pass
   the id, so no stored post skips them.
+- 2026-12-04 **Time bounds count from the post id, in an edit too.** A later fact, such as
+  another payment or a new state, is a new post with its own id, not an edit; an edit corrects
+  the fact the post already states.
+- 2026-12-04 **A `lock` follows the post rules, and `content` stays the kind's document.** The
+  document is the fact readers index and show, so a locked `maps` post cannot hide it behind a
+  teaser.

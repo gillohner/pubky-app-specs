@@ -379,13 +379,16 @@ mod tests {
             ),
             (
                 r#"{"content":"x","kind":"a","parent":" x","attachments":[]}"#,
-                "parent",
+                "Validation Error: parent must be a canonical URI",
             ),
             (
                 r#"{"content":"x","kind":"a","attachments":null}"#,
-                "Validation Error",
+                "Validation Error: invalid type: null, expected a sequence",
             ),
-            (r#"{"content":1,"kind":"a"}"#, "Validation Error"),
+            (
+                r#"{"content":1,"kind":"a"}"#,
+                "Validation Error: invalid type: integer `1`, expected a string",
+            ),
         ] {
             let e = NamespacedPost::from_path_and_bytes(&path, bad.as_bytes()).unwrap_err();
             assert!(e.contains(want), "{bad}: {e}");

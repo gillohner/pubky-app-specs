@@ -109,10 +109,11 @@ fn parse_geo(path: &str) -> Result<MapsPlaceLink, &'static str> {
         *slot = parse_num(c).ok_or("coordinates are decimal numbers")?;
     }
     let (lat, lon) = (values[0], values[1]);
-    if lat.abs() > 90.0 {
+    // On the decimal text, so a value that rounds to the bound in f64 is still refused
+    if !within(coords[0], 90) {
         return Err("latitude between -90 and 90");
     }
-    if lon.abs() > 180.0 {
+    if !within(coords[1], 180) {
         return Err("longitude between -180 and 180");
     }
 
@@ -160,7 +161,23 @@ fn parse_geo(path: &str) -> Result<MapsPlaceLink, &'static str> {
     })
 }
 
-/// `num = [ "-" ] 1*DIGIT [ "." 1*DIGIT ]`
+/// Whether the decimal `num` is within `-bound..=bound`, read on its text.
+fn within(num: &str, bound: u32) -> bool {
+    let unsigned = num.strip_prefix('-').unwrap_or(num);
+    let (int, frac) = unsigned.split_once('.').unwrap_or((unsigned, ""));
+    let int = int.trim_start_matches('0');
+    // More digits than the bound has is out of range whatever they are
+    if int.len() > bound.to_string().len() {
+        return false;
+    }
+    match int.parse::<u32>().unwrap_or(0).cmp(&bound) {
+        std::cmp::Ordering::Less => true,
+        std::cmp::Ordering::Equal => frac.bytes().all(|b| b == b'0'),
+        std::cmp::Ordering::Greater => false,
+    }
+}
+
+/// `num = [ "-" ] 1*DIGIT [ "." 1*DIGIT ]`, finite as an f64.
 fn parse_num(s: &str) -> Option<f64> {
     let unsigned = s.strip_prefix('-').unwrap_or(s);
     let (int, frac) = match unsigned.split_once('.') {
@@ -171,7 +188,7 @@ fn parse_num(s: &str) -> Option<f64> {
     if !digits(int) || frac.is_some_and(|f| !digits(f)) {
         return None;
     }
-    s.parse().ok()
+    s.parse().ok().filter(|v: &f64| v.is_finite())
 }
 
 /// `pvalue = 1*paramchar`: unreserved, `[ ] : & + $`, or a percent-encoded octet.
@@ -224,6 +241,8 @@ mod tests {
             ("geo:47,8;CRS=WGS84;U=10", geo(47.0, 8.0, Some(10.0))),
             ("geo:90,180;u=0;name=a%20b", geo(90.0, 180.0, Some(0.0))),
             ("geo:0,0;flag", geo(0.0, 0.0, None)),
+            ("geo:-90.000,-180.0", geo(-90.0, -180.0, None)),
+            ("geo:0090,0", geo(90.0, 0.0, None)),
         ] {
             assert_eq!(MapsPlaceLink::parse(link).unwrap(), want, "{link}");
         }
@@ -256,9 +275,23 @@ mod tests {
             "geo:0,0;a=b c",
             "geo:0,0;a_b=1",
             "geo:nan,0",
+            "geo:90.0000000000000000001,0",
+            "geo:-90.1,0",
+            "geo:0,180.00000000000000001",
+            "geo:0,0180.5",
+            "geo:0001,0;u=1e2",
         ] {
             let e = MapsPlaceLink::parse(link).unwrap_err();
             assert!(e.contains("RFC 5870"), "{link}: {e}");
+        }
+    }
+
+    #[test]
+    fn numbers_beyond_f64_are_refused() {
+        let nines = "9".repeat(400);
+        for link in [format!("geo:0,0;u={nines}"), format!("geo:0,0,{nines}")] {
+            let e = MapsPlaceLink::parse(&link).unwrap_err();
+            assert!(e.contains("RFC 5870"), "{e}");
         }
     }
 
