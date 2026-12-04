@@ -116,7 +116,11 @@ pub mod follow;
 // Frozen source: its doc comments are not edited, so their broken links are allowed here
 #[allow(rustdoc::broken_intra_doc_links)]
 pub mod legacy_v0;
+#[cfg(feature = "namespaced-posts")]
+pub mod maps;
 pub mod mute;
+#[cfg(feature = "namespaced-posts")]
+pub mod namespaced;
 pub mod post;
 pub mod tag;
 pub mod user;

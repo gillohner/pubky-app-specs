@@ -156,6 +156,22 @@ pub trait PostKind: Serialize + DeserializeOwned + Clone + Default {
     fn check_counts(&self, _post: &PostEnvelope<Self>) -> Result<(), String> {
         Ok(())
     }
+
+    /// [`PostKind::validate_content`] with the post id's time in scope, for kinds whose
+    /// content has time bounds relative to the post. `id_micros` is the decoded post id, or
+    /// `None` when the post is validated without one (a draft before minting): rules relative
+    /// to the id are then skipped, and the builders and ingest, which always pass the id,
+    /// apply them. The default ignores the time.
+    #[cfg(feature = "namespaced-posts")]
+    fn validate_content_at(
+        &self,
+        post: &PostEnvelope<Self>,
+        id_micros: Option<i64>,
+        ctx: &ValidationCtx,
+    ) -> Result<(), String> {
+        let _ = id_micros;
+        self.validate_content(post, ctx)
+    }
 }
 
 /// The post object every specialization shares, `{root}/{namespace}/v1/posts/{id}/{editId}.json`.
@@ -569,7 +585,21 @@ impl<K: PostKind> Validatable for PostEnvelope<K> {
             }
         }
 
+        self.validate_kind_content(id, ctx)
+    }
+}
+
+impl<K: PostKind> PostEnvelope<K> {
+    #[cfg(not(feature = "namespaced-posts"))]
+    fn validate_kind_content(&self, _id: Option<&str>, ctx: &ValidationCtx) -> Result<(), String> {
         self.kind.validate_content(self, ctx)
+    }
+
+    /// The id was checked by `validate_fields` before this runs, so it decodes.
+    #[cfg(feature = "namespaced-posts")]
+    fn validate_kind_content(&self, id: Option<&str>, ctx: &ValidationCtx) -> Result<(), String> {
+        let id_micros = id.map(validate_timestamp_id_format).transpose()?;
+        self.kind.validate_content_at(self, id_micros, ctx)
     }
 }
 

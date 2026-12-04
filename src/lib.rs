@@ -62,6 +62,21 @@ pub use models::post::{
 pub use models::tag::{sanitize_tag_label, validate_tag_label, PubkySocialTag};
 pub use models::user::{PubkySocialUser, PubkySocialUserLink};
 pub use models::{ObjectKind, PubkySocialObject};
+// Experimental: namespaced posts and the `maps` kinds (docs/namespaced-posts.md)
+#[cfg(feature = "namespaced-posts")]
+pub use models::maps::{
+    coarse_geo_uri, MapsAccessContent, MapsConditionContent, MapsConditionState,
+    MapsConditionSubject, MapsDocument, MapsEntrance, MapsFoundContent, MapsOsmElement,
+    MapsPaidContent, MapsPaymentMethod, MapsPlaceLink, MapsPost, MapsPostKind, MapsReviewContent,
+    COARSE_UNCERTAINTY_METRES, MAPS_CONDITION_MAX_LIFETIME_MICROS, MAPS_CONTENT_MAX_LENGTH,
+    MAPS_FOUND_COUNT_MAX, MAPS_NAMESPACE, MAPS_NAME_MAX_LENGTH, MAPS_NOTE_MAX_LENGTH,
+    MAPS_PAID_AT_MIN_MICROS, MAPS_REVIEW_TEXT_MAX_LENGTH,
+};
+#[cfg(feature = "namespaced-posts")]
+pub use models::namespaced::{
+    is_valid_namespaced_kind, NamespacedPost, NamespacedPostBody, OpaquePost, OpaquePostKind,
+    NAMESPACED_KIND_MAX_LENGTH,
+};
 // The frozen 0.x reader, under its own name; no v0 symbol is re-exported at the root
 pub use models::legacy_v0;
 pub use types::PubkyId;

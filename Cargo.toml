@@ -92,6 +92,9 @@ openapi = ["dep:utoipa"]
 # The v0 to v1 transforms. Off by default for the crate: only a client that runs the
 # migration needs them. The npm package is built with them, since it is that client.
 migrator = []
+# Experimental: posts under an application's own namespace, the `maps` kinds, and the
+# namespace dispatch for indexers (docs/namespaced-posts.md). Off by default.
+namespaced-posts = []
 # The two below are internal to this repository's tooling and carry no stability promise.
 # The JS surface answered natively, with the clock given by the caller: what the TypeScript
 # package is checked against.
