@@ -93,7 +93,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "paid content must be a JSON document of its kind"
+      "error": "paid content must be a JSON document of its kind: missing field `method`"
     },
     {
       "name": "method unknown",
@@ -148,7 +148,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "paid content must be a JSON document"
+      "error": "paid content must be a JSON document of its kind: invalid type: floating point"
     },
     {
       "name": "at outside the JSON-safe range",
@@ -192,7 +192,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "paid content must be a JSON document"
+      "error": "paid content must be a JSON document of its kind: expected value"
     },
     {
       "name": "content is an array",
@@ -203,7 +203,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "paid content must be a JSON document"
+      "error": "paid content must be a JSON document of its kind: invalid type: sequence"
     }
   ]
 }

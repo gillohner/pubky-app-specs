@@ -19,9 +19,119 @@
       }
     },
     {
-      "name": "every subject",
+      "name": "subject water",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "subject toilet",
+      "post": {
+        "content": "{\"subject\":\"toilet\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "subject trail",
+      "post": {
+        "content": "{\"subject\":\"trail\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "subject bench",
+      "post": {
+        "content": "{\"subject\":\"bench\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "subject shelter",
       "post": {
         "content": "{\"subject\":\"shelter\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "subject other",
+      "post": {
+        "content": "{\"subject\":\"other\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "state ok",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"ok\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "state closed",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"closed\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "state dirty",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dirty\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "state broken",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"broken\",\"expires_at\":1769076000000000}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "state dry",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":1769076000000000}",
         "kind": "condition",
         "parent": "https://www.openstreetmap.org/node/123456789",
         "embed": null,
@@ -104,7 +214,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "condition content must be a JSON document"
+      "error": "condition content must be a JSON document of its kind: missing field `expires_at`"
     },
     {
       "name": "expires_at null",
@@ -115,7 +225,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "condition content must be a JSON document"
+      "error": "condition content must be a JSON document of its kind: invalid type: null"
     },
     {
       "name": "expires at the post id",
@@ -149,6 +259,17 @@
         "attachments": []
       },
       "error": "condition.expires_at must be at most 365 days after the post id's time"
+    },
+    {
+      "name": "expires_at outside the JSON-safe range",
+      "post": {
+        "content": "{\"subject\":\"water\",\"state\":\"dry\",\"expires_at\":9007199254740992}",
+        "kind": "condition",
+        "parent": "https://www.openstreetmap.org/node/123456789",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "outside the JSON-safe range"
     },
     {
       "name": "note too long",

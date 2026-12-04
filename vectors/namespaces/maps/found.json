@@ -74,6 +74,61 @@
       "valid": true
     },
     {
+      "name": "common name of 100 code points",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"common\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "count one",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"count\":1}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "geo with crs, altitude and a parameter",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:46.5,7.9,1200;crs=wgs84;u=500;src=gps",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "geo at the corner of the ranges",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:-90,180",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
+      "name": "an OSM link with a leading zero is another link",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "https://www.openstreetmap.org/node/0123",
+        "embed": null,
+        "attachments": []
+      },
+      "valid": true
+    },
+    {
       "name": "an old cell member is only unknown",
       "post": {
         "content": "{\"taxon\":\"Boletus edulis\",\"cell\":\"479009\"}",
@@ -118,6 +173,61 @@
       "error": "parent must be a geo URI as in RFC 5870"
     },
     {
+      "name": "longitude out of range",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:47,180.5",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870 (longitude between -180 and 180)"
+    },
+    {
+      "name": "latitude past 90 in its decimals",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:90.0000000000000000001,0",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870 (latitude between -90 and 90)"
+    },
+    {
+      "name": "another reference system",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:47,8;crs=utm33",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870 (crs is wgs84)"
+    },
+    {
+      "name": "crs after u",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:47,8;u=10;crs=wgs84",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870 (crs comes first)"
+    },
+    {
+      "name": "u after another parameter",
+      "post": {
+        "content": "{\"taxon\":\"a\"}",
+        "kind": "found",
+        "parent": "geo:47,8;src=gps;u=10",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "parent must be a geo URI as in RFC 5870 (u comes once, before other parameters)"
+    },
+    {
       "name": "negative uncertainty",
       "post": {
         "content": "{\"taxon\":\"Boletus edulis\"}",
@@ -159,7 +269,7 @@
         "embed": null,
         "attachments": []
       },
-      "error": "found content must be a JSON document"
+      "error": "found content must be a JSON document of its kind: missing field `taxon`"
     },
     {
       "name": "taxon blank",
@@ -215,6 +325,28 @@
         "attachments": []
       },
       "error": "found.count must be 1 to 10000"
+    },
+    {
+      "name": "count negative",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"count\":-1}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found.count must be 1 to 10000"
+    },
+    {
+      "name": "count not an integer",
+      "post": {
+        "content": "{\"taxon\":\"a\",\"count\":2.5}",
+        "kind": "found",
+        "parent": "geo:47.38,8.54;u=1000",
+        "embed": null,
+        "attachments": []
+      },
+      "error": "found content must be a JSON document of its kind: invalid type: floating point"
     },
     {
       "name": "count too high",
