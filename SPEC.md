@@ -2,7 +2,7 @@
 
 > The Pubky social data model, **1.x**: the objects stored under `/pub/social/v1/` and
 > `/priv/social/v1/`. The legacy 0.x layout under `/pub/pubky.app/` is described in
-> [`docs/SPEC_V0.md`](docs/SPEC_V0.md).
+> [`docs/SPEC_V0.md`](docs/SPEC_V0.md). Experimental namespaced posts: [`docs/namespaced-posts.md`](docs/namespaced-posts.md).
 
 ## Table of Contents
 

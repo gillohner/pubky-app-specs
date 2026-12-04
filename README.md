@@ -98,6 +98,10 @@ assert_eq!(
 );
 ```
 
+## Namespaced posts (experimental)
+
+Behind the cargo feature `namespaced-posts` (off by default), the crate reads and writes posts that an app stores under its own namespace with its own kinds, and the `maps` kinds of Pubky Maps under `/pub/maps/v1/posts/`. The design is in [`docs/namespaced-posts.md`](docs/namespaced-posts.md) and the kinds in [`docs/namespaces/maps.md`](docs/namespaces/maps.md).
+
 ## Specification
 
 See the [data model specification](https://github.com/pubky/pubky-social-specs/blob/v1/SPEC.md) for the URI layout, examples, and validation rules.
